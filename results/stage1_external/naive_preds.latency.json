@@ -1,0 +1,7 @@
+{
+ "total_ms_mean": 8.372955229133368,
+ "total_ms_median": 8.378255181014538,
+ "model_ms_mean": 4.69385951757431,
+ "model_ms_median": 4.723815247416496,
+ "n_iter": 50
+}

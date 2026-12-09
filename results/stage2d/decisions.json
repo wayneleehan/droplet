@@ -1,0 +1,9 @@
+{
+ "taskA_winner": "b_bag",
+ "taskA_rule": "lowest internal-val (N=243) 15-ST ensemble hybrid E_3D on honest OOF val features, provided the candidate is not worse than base under the honest test-like pairing (fold-matched: ST_k on encoder_k OOF features of fold-k val scenes). a2_perenc had the lowest OOF-ensemble E_3D (4.11) but was worse fold-matched (+0.63, Wilcoxon p=0.046) -> rejected; b_bag next (4.24 vs base 4.42) and better on all val variants.",
+ "phase3_init": "stage2c_phase2",
+ "phase3_init_rule": "N=243 Phase 3 diagnostics (k0, k3; noise OFF) val E_3D: Stage 2c P2 init 3.25 / 3.71 vs b_bag init 3.44 / 4.51 -> keep Stage 2c Phase 2 init",
+ "noise_rule": "oof: noise iff epoch-0 in-sample matched-detection axial < 0.5 x pooled held-out-fold axial of the Stage 2c encoders (0.689 deg -> threshold 0.344 deg); OFF for all k at N=286 (in-sample 0.62-0.67). N=243 val: OFF 3.25 (k0) / 3.71 (k3) vs forced ON 4.23 / 3.89.",
+ "k3_seed0": "re-run with noise OFF (runs/stage2d/phase3/s0/N286/k3); original Stage 2c k3 (noise ON) kept as the Stage 2c reference",
+ "z_offset": {"value": 0.325, "source": "mean signed val dZ of the N=243 Phase 3 diagnostics with the adopted init + rule (Stage 2c k0 +0.41, Stage 2d diag_off k3 +0.24); internal val held out, no test data; no-TTA estimate applied to both no-TTA and TTA"}
+}

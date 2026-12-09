@@ -1,0 +1,94 @@
+## Task A -- Phase 2 stacking candidates (internal val, N = 243, hybrid; single = per-k 3-seed model)
+     cand   N  n_val  single_E3D_mean  single_E3D_sd  single_absdZ  ens_E3D  ens_absdZ  ens_zbias  ens_E_XY  foldmatched_E3D  foldmatched_absdZ
+ a1_noise 243     43            4.550          0.351         4.278    4.389      4.124      0.227     1.094            4.192              3.851
+a1s_noise 243     43            5.229          0.131         4.992    4.955      4.750      1.607     1.094            5.272              5.033
+a2_perenc 243     43            4.632          0.448         4.374    4.109      3.802      0.243     1.094            5.135              4.898
+    b_bag 243     43            4.459          0.253         4.177    4.239      3.964      0.323     1.094            4.403              4.112
+     base 243     43            4.538          0.237         4.248    4.417      4.131      0.265     1.094            4.507              4.161
+
+### Task A winner (b_bag) retrained at N = 286 vs Stage 2c P2 (base) -- test-100
+| model | n_models | E_XY | absdZ | single | single_range | ens | zbias_single | zbias_ens |
+|---|---|---|---|---|---|---|---|---|
+| P2 base no-TTA | 5 | 1.42 / 1.16 | 4.11 / 3.65 | 4.64 ± 0.23 [4.09, 5.22] | 4.36–4.85 | 4.04 [3.46, 4.65] | +0.79 | +0.79 |
+| P2 base TTA | 5 | 1.15 / 1.05 | 4.11 / 3.72 | 4.48 ± 0.21 [3.93, 5.06] | 4.16–4.67 | 4.04 [3.46, 4.65] | +0.91 | +0.91 |
+| P2 b_bag no-TTA | 5 | 1.42 / 1.16 | 4.32 / 3.70 | 4.82 ± 0.12 [4.21, 5.49] | 4.69–5.03 | 4.10 [3.45, 4.79] | +0.73 | +0.73 |
+| P2 b_bag TTA | 5 | 1.15 / 1.05 | 4.33 / 3.81 | 4.71 ± 0.27 [4.10, 5.36] | 4.46–5.09 | 4.17 [3.54, 4.86] | +0.87 | +0.87 |
+- b_bag − base, no-TTA: single +0.18 [-0.04, +0.41] p=0.21; ens +0.06 [-0.18, +0.32] p=0.88
+- b_bag − base, TTA: single +0.23 [-0.00, +0.47] p=0.11; ens +0.13 [-0.11, +0.39] p=0.48
+
+## Task B -- Phase 3 multi-seed (N = 286, test-100, hybrid)
+
+Models: k0s0:2c, k0s1:2d, k0s2:2d, k1s0:2c, k1s1:2d, k1s2:2d, k2s0:2c, k2s1:2d, k2s2:2d, k3s0:2d, k3s1:2d, k3s2:2d, k4s0:2c, k4s1:2d, k4s2:2d
+- Z offset +0.33 mm subtracted, single no-TTA: E_3D 3.79 -> 3.77, diff -0.02 [-0.05, +0.02] p=0.38; Z bias +0.33 -> +0.00
+- Z offset +0.33 mm subtracted, ens15 no-TTA: E_3D 2.90 -> 2.89, diff -0.01 [-0.07, +0.04] p=0.29; Z bias +0.33 -> +0.00
+- S2d − S2c single (15-model mean vs 5-model mean), no-TTA: -0.16 [-0.31, -0.02] p=0.039
+- S2d − S2c ens (15-model vs S2c 5-model), no-TTA: -0.11 [-0.25, +0.03] p=0.16
+- S2d − S2c per-k 3-seed ens mean vs S2c single, no-TTA: -0.59 [-0.75, -0.44] p=1.3e-10
+- S2d − S2c ens E_XY, no-TTA: +0.00 [-0.06, +0.07] p=0.68
+- S2d − S2c ens E_Z, no-TTA: -0.08 [-0.25, +0.08] p=0.26
+- Z offset +0.33 mm subtracted, single TTA: E_3D 3.61 -> 3.59, diff -0.02 [-0.06, +0.02] p=0.44; Z bias +0.40 -> +0.07
+- Z offset +0.33 mm subtracted, ens15 TTA: E_3D 2.92 -> 2.91, diff -0.01 [-0.07, +0.05] p=0.87; Z bias +0.40 -> +0.07
+- S2d − S2c single (15-model mean vs 5-model mean), TTA: -0.06 [-0.19, +0.07] p=0.52
+- S2d − S2c ens (15-model vs S2c 5-model), TTA: -0.07 [-0.21, +0.05] p=0.38
+- S2d − S2c per-k 3-seed ens mean vs S2c single, TTA: -0.41 [-0.54, -0.27] p=6.7e-08
+- S2d − S2c ens E_XY, TTA: -0.00 [-0.05, +0.05] p=0.46
+- S2d − S2c ens E_Z, TTA: -0.07 [-0.21, +0.07] p=0.49
+
+### Single / ensemble summary (E_XY, |dZ| = single / ens; E_3D single = mean ± sd over models [scene CI])
+| model | n_models | E_XY | absdZ | single | single_range | ens | zbias_single | zbias_ens |
+|---|---|---|---|---|---|---|---|---|
+| S2c P3 (5 models, seed 0) no-TTA | 5 | 1.37 / 1.03 | 3.41 / 2.58 | 3.95 ± 0.31 [3.47, 4.45] | 3.69–4.45 | 3.01 [2.53, 3.53] | +0.35 | +0.35 |
+| S2d P3 (all 15 models) no-TTA | 15 | 1.29 / 1.03 | 3.29 / 2.50 | 3.79 ± 0.22 [3.35, 4.25] | 3.54–4.36 | 2.90 [2.45, 3.39] | +0.33 | +0.33 |
+|   5-model ens, seed 0 no-TTA | 5 | 1.29 / 1.03 | 3.38 / 2.62 | 3.87 ± 0.16 [3.41, 4.36] | 3.69–4.04 | 3.03 [2.55, 3.54] | +0.25 | +0.25 |
+|   5-model ens, seed 1 no-TTA | 5 | 1.28 / 1.05 | 3.20 / 2.61 | 3.71 ± 0.13 [3.26, 4.18] | 3.54–3.89 | 3.01 [2.55, 3.50] | +0.29 | +0.29 |
+|   5-model ens, seed 2 no-TTA | 5 | 1.29 / 1.06 | 3.30 / 2.56 | 3.78 ± 0.33 [3.33, 4.26] | 3.59–4.36 | 2.94 [2.47, 3.43] | +0.44 | +0.44 |
+|   per-k 3-seed ens (5 units) no-TTA | 5 | 1.21 / 1.03 | 2.90 / 2.50 | 3.36 ± 0.11 [2.91, 3.84] | 3.17–3.43 | 2.90 [2.45, 3.39] | +0.33 | +0.33 |
+| S2c P3 (5 models, seed 0) TTA | 5 | 0.97 / 0.82 | 3.33 / 2.67 | 3.67 ± 0.36 [3.21, 4.17] | 3.22–4.14 | 2.99 [2.50, 3.52] | +0.39 | +0.39 |
+| S2d P3 (all 15 models) TTA | 15 | 0.92 / 0.82 | 3.28 / 2.60 | 3.61 ± 0.32 [3.19, 4.05] | 3.20–4.27 | 2.92 [2.47, 3.41] | +0.40 | +0.40 |
+|   5-model ens, seed 0 TTA | 5 | 0.90 / 0.79 | 3.35 / 2.74 | 3.66 ± 0.34 [3.21, 4.14] | 3.22–4.09 | 3.04 [2.56, 3.56] | +0.42 | +0.42 |
+|   5-model ens, seed 1 TTA | 5 | 0.93 / 0.85 | 3.25 / 2.71 | 3.58 ± 0.28 [3.16, 4.04] | 3.35–4.04 | 3.02 [2.56, 3.51] | +0.20 | +0.20 |
+|   5-model ens, seed 2 TTA | 5 | 0.92 / 0.84 | 3.24 / 2.68 | 3.58 ± 0.41 [3.16, 4.03] | 3.20–4.27 | 3.01 [2.57, 3.50] | +0.57 | +0.57 |
+|   per-k 3-seed ens (5 units) TTA | 5 | 0.89 / 0.82 | 2.92 / 2.60 | 3.26 ± 0.18 [2.82, 3.73] | 3.06–3.48 | 2.92 [2.47, 3.41] | +0.40 | +0.40 |
+
+### Per-k 3-seed ensembles
+| tta | k | n_seeds | seed_E3D | ens3_E3D | ens3_absdZ | ens3_zbias |
+|---|---|---|---|---|---|---|
+| no-TTA | 0 | 3 | 3.69 / 3.66 / 3.76 | 3.17 | 2.71 | +0.54 |
+| no-TTA | 1 | 3 | 3.89 / 3.68 / 3.59 | 3.35 | 2.88 | +0.18 |
+| no-TTA | 2 | 3 | 4.01 / 3.89 / 3.62 | 3.43 | 2.98 | +0.28 |
+| no-TTA | 3 | 3 | 4.04 / 3.54 / 3.59 | 3.41 | 2.85 | +0.19 |
+| no-TTA | 4 | 3 | 3.71 / 3.76 / 4.36 | 3.43 | 3.08 | +0.43 |
+| TTA | 0 | 3 | 3.22 / 3.36 / 3.43 | 3.09 | 2.70 | +0.46 |
+| TTA | 1 | 3 | 3.46 / 3.35 / 3.20 | 3.06 | 2.72 | +0.03 |
+| TTA | 2 | 3 | 3.89 / 4.04 / 3.56 | 3.48 | 3.20 | +0.73 |
+| TTA | 3 | 3 | 4.09 / 3.52 / 3.46 | 3.34 | 2.94 | +0.36 |
+| TTA | 4 | 3 | 3.63 / 3.66 / 4.27 | 3.33 | 3.06 | +0.40 |
+
+## Overfitting / LR verdicts -- Phase 3 runs
+| run | noise | ax0 | thr | train_sub_E3D_final | val_E3D_init | val_E3D_final | val_min_ep | final_minus_min | gap_val_minus_trainsub | last_lr | verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| N243 diag_bbag k0 | OFF | 0.660 | 0.344 | 2.91 | 4.99 | 3.44 | 12 | +0.000 | +0.52 | 2.7e-09 | no overfitting |
+| N243 diag_bbag k3 | OFF | 0.620 | 0.344 | 3.04 | 4.34 | 4.51 | 11 | +0.061 | +1.46 | 2.7e-09 | late val rise |
+| N243 diag_off k3 | OFF | 0.620 | 0.000 | 2.13 | 4.68 | 3.71 | 8 | +0.055 | +1.58 | 2.7e-09 | late val rise |
+| N243 diag_on k0 | ON | 0.660 | 500000000.000 | 3.98 | 5.10 | 4.23 | 12 | +0.000 | +0.25 | 2.7e-09 | no overfitting |
+| N243 diag_on k3 | ON | 0.620 | 500000000.000 | 3.55 | 4.68 | 3.89 | 11 | +0.043 | +0.34 | 2.7e-09 | no overfitting |
+| N286 k0 s1 | OFF | 0.674 | 0.344 | 3.24 | 3.75 | 3.56 | 12 | +0.000 | +0.32 | 2.0e-09 | train_sub rises late |
+| N286 k0 s2 | OFF | 0.674 | 0.344 | 2.93 | 3.75 | 2.74 | 12 | +0.000 | -0.18 | 2.0e-09 | no held-out signal (val in train); train_sub curve monotone |
+| N286 k1 s1 | OFF | 0.641 | 0.344 | 3.18 | 3.36 | 3.04 | 9 | +0.002 | -0.14 | 2.0e-09 | no held-out signal (val in train); train_sub curve monotone |
+| N286 k1 s2 | OFF | 0.641 | 0.344 | 2.73 | 3.36 | 2.78 | 12 | +0.000 | +0.05 | 2.0e-09 | no held-out signal (val in train); train_sub curve monotone |
+| N286 k2 s1 | OFF | 0.646 | 0.344 | 2.96 | 3.73 | 2.71 | 11 | +0.029 | -0.25 | 2.0e-09 | no held-out signal (val in train); train_sub curve monotone |
+| N286 k2 s2 | OFF | 0.646 | 0.344 | 3.06 | 3.73 | 2.92 | 11 | +0.016 | -0.13 | 2.0e-09 | no held-out signal (val in train); train_sub curve monotone |
+| N286 k3 s0 | OFF | 0.623 | 0.344 | 3.39 | 3.79 | 3.58 | 12 | +0.000 | +0.19 | 2.0e-09 | train_sub rises late |
+| N286 k3 s1 | OFF | 0.623 | 0.344 | 3.09 | 3.79 | 3.12 | 12 | +0.000 | +0.03 | 2.0e-09 | no held-out signal (val in train); train_sub curve monotone |
+| N286 k3 s2 | OFF | 0.623 | 0.344 | 2.81 | 3.79 | 2.98 | 11 | +0.029 | +0.17 | 2.0e-09 | no held-out signal (val in train); train_sub curve monotone |
+| N286 k4 s1 | OFF | 0.668 | 0.344 | 2.88 | 4.18 | 3.16 | 11 | +0.125 | +0.28 | 2.0e-09 | no held-out signal (val in train); train_sub curve monotone |
+| N286 k4 s2 | OFF | 0.668 | 0.344 | 2.92 | 4.18 | 3.27 | 11 | +0.030 | +0.36 | 2.0e-09 | no held-out signal (val in train); train_sub curve monotone |
+
+## Overfitting / LR verdicts -- Phase 2 candidates (N = 243 held-out val; per-step cosine LR)
+| cand | N | train_loss | val_loss | val_loss_min_ep | val_E3D_final | val_E3D_min_ep | final_minus_min | verdict |
+|---|---|---|---|---|---|---|---|---|
+| a1_noise | 243 | 0.063 | 0.185 | 11 | 4.88 | 441 | +0.081 | ST overfits in loss (x/y residuals unused by hybrid); hybrid val E_3D flat at the end |
+| a1s_noise | 243 | 0.265 | 0.434 | 14 | 5.74 | 427 | +0.184 | late val E_3D rise |
+| a2_perenc | 243 | 0.186 | 0.227 | 45 | 5.12 | 461 | +0.139 | late val E_3D rise |
+| b_bag | 243 | 0.118 | 0.241 | 20 | 5.23 | 282 | +0.069 | ST overfits in loss (x/y residuals unused by hybrid); hybrid val E_3D flat at the end |
+Phase 2 last-step LR: max over 75 runs = 2.7e-11

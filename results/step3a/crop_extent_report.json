@@ -1,0 +1,65 @@
+{
+ "n": 2620,
+ "main_cheb": {
+  "p50": 91.87188500000002,
+  "p95": 136.14351350000007,
+  "p99": 153.56066590000003,
+  "max": 181.04107
+ },
+ "union_cheb": {
+  "p50": 118.86621500000012,
+  "p95": 181.63315349999976,
+  "p99": 204.36385900000016,
+  "max": 243.60949000000005
+ },
+ "main_rad": {
+  "p50": 102.52145123488913,
+  "p95": 149.10257154700872,
+  "p99": 163.70888431676326,
+  "max": 190.94108105860556
+ },
+ "union_rad": {
+  "p50": 130.38447604668943,
+  "p95": 192.63166176758,
+  "p99": 214.44810569674226,
+  "max": 253.0439907611552
+ },
+ "per_crop": {
+  "256": {
+   "sat_or_main_clipped": 1104,
+   "main_clipped": 238,
+   "frac_full": 0.5786259541984733,
+   "clipped_under_some_rotation": 1351
+  },
+  "320": {
+   "sat_or_main_clipped": 424,
+   "main_clipped": 11,
+   "frac_full": 0.8381679389312977,
+   "clipped_under_some_rotation": 672
+  },
+  "384": {
+   "sat_or_main_clipped": 71,
+   "main_clipped": 0,
+   "frac_full": 0.9729007633587786,
+   "clipped_under_some_rotation": 136
+  },
+  "448": {
+   "sat_or_main_clipped": 4,
+   "main_clipped": 0,
+   "frac_full": 0.9984732824427481,
+   "clipped_under_some_rotation": 14
+  },
+  "512": {
+   "sat_or_main_clipped": 0,
+   "main_clipped": 0,
+   "frac_full": 1.0,
+   "clipped_under_some_rotation": 0
+  }
+ },
+ "crop": 448,
+ "win": 640,
+ "n_overlap": 1506,
+ "n_clipped_satellite": 4,
+ "n_clipped_main": 0,
+ "n_windows_with_paper_fill": 477
+}

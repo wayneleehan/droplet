@@ -1,0 +1,14 @@
+{
+ "n_old_val_preds": 576,
+ "max_abs_diff_mm": 5.684341886080802e-14,
+ "median_abs_diff_mm": 0.0,
+ "per_cond_max": {
+  "clean": 5.684341886080802e-14,
+  "noisy": 5.684341886080802e-14
+ },
+ "latency_ms_0A": {
+  "clean": 0.35051510123343305,
+  "noisy": 0.751883709995911
+ },
+ "note": "0B-3 models re-trained with the original recipe/seeds/folds; diff vs stored OOF per-seed preds"
+}

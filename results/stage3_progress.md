@@ -1,0 +1,23 @@
+# Stage 3 progress (resume notes)
+- 2026-12-04 03:00 started. Download: scripts/stage3_download.sh (resumable) -> data/drive_raw/expanded_public_trial_10k_dec_20261202 (crops skipped). log logs/stage3/download.log
+- Code: scripts/stage3_common.py (3-batch patches; ids "dec:i"), stage3_prepare.py (check/split), stage3_stepA.py (infer/analyze),
+  stage3_splits.py, stage3_prep.py (pages 16 GB), stage3_encoder.py, stage3_features.py, stage3_phase2.py (env S3_ENC/S3_FEAT/S3_P2OUT), stage3_phase3.py
+- Edits to shared code: stage2_common.DS/CANON gained "dec"; stage2_phase3.BCODE gained "dec"; ci loading in stage2_phase3/stage2c_features loops over C.DS.
+- 03:40 download OK (0 fails), checks: no duplicates/leakage (results/stage3/data_checks.json). Canonical data/meta/dec375_scenes_canonical.csv.
+- Locked splits written 03:2x: data/meta/dec375_split.json (testB 100), stage3_internal_val.json (84), stage3_subsets.json (286/424/477/561), stage3_folds.json.
+- Prep done (cache/stage3, pages 15 GB). Smoke tests OK for encoder / features / phase2 / phase3 wrappers.
+- Step A infer running (logs/stage3/stepA_infer.log) -> then `stage3_stepA.py analyze`.
+- Pipeline launched 03:38: scripts/stage3_pipeline.sh (chain A: enc561->feat->P2 561/477->P3 s0,diag477,s1,s2; chain B: enc424->feat->P2 424->P3 s0). Status logs/stage3/chain{A,B}.status, done flag logs/stage3/pipeline.done. Resumable: rerun the script.
+- Janitor scripts/stage3_janitor.sh deletes stageA_final.pt and page cache (disk ~15 GB free).
+- Step A DONE (results/stage3/stepA/tables.txt, summary.json): dec375 Stage 2d 15-ens 3.15 [2.81,3.54] no-TTA / 3.16 [2.81,3.57] TTA vs test-100 2.90/2.92 (reproduced exactly); diff +0.25 [-0.38,+0.85] n.s.; Z bias +0.63 on dec vs +0.33. 2c 5-ens 3.35/3.32. mean single 2d 4.23/3.90.
+- 06:45 resumed after coordinator rate-limit stop: background jobs unaffected. enc561 fold0 done 05:49 (A 90 min, B 44 min); ETA all 5 folds ~13:40, then chain B enc424 + chain A features/P2/P3.
+- 09:39 enc561 folds 0-2 done (~115 min/fold); ETA fold4 ~13:30.
+- 14:41 enc561 done (5 folds), features N561 (pooled OOF axial 0.538 deg -> noise threshold 0.269) and Phase 2 E561 (N561 + N477) done.
+- 14:45 chain A Phase 3 OOM'd (N424 encoder holds 12 GB) -> chain A killed; scripts/stage3_p3queue.sh (nohup) waits for enc424 to finish, then runs the N561 Phase 3 queue 2-parallel (done flag logs/stage3/p3queue.done). Chain B (enc424 -> feat424 -> P2 424 -> P3 424 s0) still running inside stage3_pipeline.sh.
+- 14:55 partial report OK: N286 on testB 5-ens 3.54/3.47 (harder than test-100 3.03). Enc561: no overfit, val min at end. P2 N477 held-out: val E3D final-min +0.25 mm (max +0.50) -> mild late degradation flag.
+- 21:11 enc424 done; p3queue (N561) + chain B (feat424 -> P2 424 -> P3 424) now running.
+- 21:50 chain B P2 424 failed (KeyError dec val scene without features) -> fixed in stage3_phase2._runner (val restricted to scenes in store), relaunched scripts/stage3_chainB_resume.sh (status logs/stage3/chainB2.status). p3queue s0 k0/k1 running since 21:11.
+- 22:28 P3 E561 s0 k0 done (75 min at 3 concurrent; test200 single 3.52 / TTA 3.14; noise OFF). P2 E424 done 22:07; P3 E424 running.
+- 01:00 P3 E561 s0 k0-4 done: 5-ens test-100 2.61 noTTA/2.69 TTA, testB 2.90/2.79 (N286 s0 5-ens 3.03/3.04, 3.54/3.47). Remaining: E424 k2-4, diag N477 k3, s1, s2 (ETA ~08:00).
+- 06:40 ALL training done (22 P3 models). Report run: results/stage3/tables.txt. Remaining: write results/benchmark_stage3.md + consolidated section.
+- 07:00 DONE: results/benchmark_stage3.md written, consolidated §9 appended.

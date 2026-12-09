@@ -1,0 +1,167 @@
+{
+ "run_name": "cnxs_dye_aug_f0",
+ "config": {
+  "run_name": "cnxs_dye_aug_f0",
+  "backbone": "convnext_small",
+  "timm_model": "convnext_small.fb_in22k_ft_in1k",
+  "dinov3_model": "facebook/dinov3-vits16-pretrain-lvd1689m",
+  "img_size": 512,
+  "use_dye_channel": true,
+  "no_aug": false,
+  "folds": "0",
+  "epochs": 300,
+  "batch_size": 8,
+  "lr_backbone": 0.0001,
+  "lr_head": 0.001,
+  "wd": 0.05,
+  "warmup_frac": 0.03,
+  "min_lr_ratio": 0.01,
+  "clip": 1.0,
+  "smoothl1_beta": 1.0,
+  "drop_path": 0.1,
+  "hidden": 512,
+  "eval_every": 3,
+  "workers": 12,
+  "seed": 0,
+  "selftest": false,
+  "check_step": false
+ },
+ "wall_time_s": 1708.2454209327698,
+ "per_fold": {
+  "0": {
+   "best": {
+    "n": 20,
+    "E_XY": {
+     "mean": 20.016400653886166,
+     "std": 14.762398026204465,
+     "median": 15.271041547001992
+    },
+    "E_Z": {
+     "mean": 11.908447049930349,
+     "std": 10.334133715357455,
+     "median": 8.316492688754472
+    },
+    "E_3D": {
+     "mean": 24.3371113623462,
+     "std": 16.57996175947405,
+     "median": 18.06634177267069
+    },
+    "Z_bias": -5.830900689751837
+   },
+   "final": {
+    "n": 20,
+    "E_XY": {
+     "mean": 23.146428366987287,
+     "std": 13.83931389167398,
+     "median": 18.896582128542825
+    },
+    "E_Z": {
+     "mean": 12.726764271941727,
+     "std": 10.612481657799714,
+     "median": 9.880664558588563
+    },
+    "E_3D": {
+     "mean": 27.239687909674632,
+     "std": 16.120746058870484,
+     "median": 23.559622273350307
+    },
+    "Z_bias": -5.942423567795867
+   },
+   "train_mean": {
+    "n": 20,
+    "E_XY": {
+     "mean": 251.69802217217057,
+     "std": 95.0417479870062,
+     "median": 281.5421869530162
+    },
+    "E_Z": {
+     "mean": 50.665467930263155,
+     "std": 26.693876527215302,
+     "median": 51.71522080263156
+    },
+    "E_3D": {
+     "mean": 258.96205893935013,
+     "std": 92.7525360318701,
+     "median": 283.57081454099193
+    },
+    "Z_bias": -2.4012101026315724
+   },
+   "best_epoch": 234,
+   "train_time_s": 1699.9507009983063,
+   "s_per_epoch": 5.614244654178619,
+   "latency": {
+    "total_ms_mean": 28.151203617453575,
+    "total_ms_median": 27.373226825147867,
+    "model_ms_mean": 10.312706660479307,
+    "model_ms_median": 9.31041082367301,
+    "n_iter": 50
+   }
+  }
+ },
+ "pooled": {
+  "best": {
+   "n": 20,
+   "E_XY": {
+    "mean": 20.016400653886166,
+    "std": 14.762398026204465,
+    "median": 15.271041547001992
+   },
+   "E_Z": {
+    "mean": 11.908447049930349,
+    "std": 10.334133715357455,
+    "median": 8.316492688754472
+   },
+   "E_3D": {
+    "mean": 24.3371113623462,
+    "std": 16.57996175947405,
+    "median": 18.06634177267069
+   },
+   "Z_bias": -5.830900689751837
+  },
+  "final": {
+   "n": 20,
+   "E_XY": {
+    "mean": 23.146428366987287,
+    "std": 13.83931389167398,
+    "median": 18.896582128542825
+   },
+   "E_Z": {
+    "mean": 12.726764271941727,
+    "std": 10.612481657799714,
+    "median": 9.880664558588563
+   },
+   "E_3D": {
+    "mean": 27.239687909674632,
+    "std": 16.120746058870484,
+    "median": 23.559622273350307
+   },
+   "Z_bias": -5.942423567795867
+  },
+  "train_mean": {
+   "n": 20,
+   "E_XY": {
+    "mean": 251.69802217217057,
+    "std": 95.0417479870062,
+    "median": 281.5421869530162
+   },
+   "E_Z": {
+    "mean": 50.665467930263155,
+    "std": 26.693876527215302,
+    "median": 51.71522080263156
+   },
+   "E_3D": {
+    "mean": 258.96205893935013,
+    "std": 92.7525360318701,
+    "median": 283.57081454099193
+   },
+   "Z_bias": -2.4012101026315724
+  }
+ },
+ "note": "val fold == test fold: 'best' (checkpoint selected on val E_3D) is optimistically biased; 'final' (last epoch) is the unbiased estimate. 'train_mean' predicts the train-fold mean source for every scene.",
+ "latency_ms": {
+  "total_mean": 28.151203617453575,
+  "total_median": 27.373226825147867,
+  "model_only_mean": 10.312706660479307,
+  "model_only_median": 9.31041082367301
+ }
+}

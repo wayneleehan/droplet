@@ -1,0 +1,11 @@
+{
+ "max_abs_diff_mm": 2.7358372250319007e-05,
+ "mean_abs_diff_mm": 9.050503427833015e-06,
+ "per_method_max": {
+  "hybrid": 2.7358372250319007e-05,
+  "st": 2.7358372250319007e-05
+ },
+ "n_scenes": 96,
+ "K_mismatch_scenes": 0,
+ "max_abs_centre_diff_mm": 8.526512829121202e-14
+}

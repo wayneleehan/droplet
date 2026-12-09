@@ -1,0 +1,155 @@
+{
+ "diameter_unique": [
+  3.0
+ ],
+ "W_over_spreadD0": {
+  "mean": 0.9998883385105563,
+  "std": 0.029007973380936213,
+  "min": 0.9500463831201271,
+  "max": 1.0499679280501715
+ },
+ "corr_spread_W": 0.9767483543016382,
+ "corr_spread_L": 0.2735129954518348,
+ "R2_logspread_logW": 0.9542118495355013,
+ "R2_logspread_logW_logL_alpha": 0.9544328757783216,
+ "fit_logspread_logWe": {
+  "R2": 0.9975114351798827,
+  "coef": [
+   0.15722189367508124,
+   0.22371901062582217
+  ],
+  "resid_std": 0.0065856648179041565
+ },
+ "WL_over_sin_alpha": {
+  "mean": 0.9999999992802988,
+  "std": 3.119826241205193e-08,
+  "min": 0.999999912591037,
+  "max": 1.0000000864257435
+ },
+ "spread_as_W_over_D0_relerr": {
+  "mean_abs": 0.025024838343657735,
+  "median_abs": 0.02505599526835917,
+  "max_abs": 0.04996792805017149
+ },
+ "oracle_apply_noise_keys": [
+  "L",
+  "W",
+  "a",
+  "spread",
+  "tail",
+  "th"
+ ],
+ "counts_noised": false,
+ "config_augment": {
+  "blur": {
+   "enabled": true,
+   "sigma_px": [
+    0.0,
+    1.2
+   ]
+  },
+  "jpeg": {
+   "enabled": true,
+   "quality": [
+    75,
+    95
+   ]
+  },
+  "lighting": {
+   "enabled": true,
+   "strength": 0.03
+  },
+  "noise": {
+   "enabled": true,
+   "std": [
+    1.0,
+    4.0
+   ]
+  },
+  "paper_texture": {
+   "enabled": true,
+   "strength": 1.5
+  }
+ },
+ "config_render": {
+  "draw_satellites": true,
+  "draw_spines": true,
+  "draw_tail": true,
+  "dye_opacity": [
+   0.6,
+   0.9
+  ],
+  "dye_rgb": [
+   190,
+   30,
+   45
+  ],
+  "paper_rgb": [
+   245,
+   245,
+   240
+  ]
+ },
+ "config_impact_jitter_frac": 0.05,
+ "config_bleed_mm": {
+  "coated": 0.05,
+  "copy": 0.4
+ },
+ "probe": [
+  {
+   "scene": 0,
+   "bg_highpass_std": 1.172533392906189,
+   "blockiness_ratio": 1.41268789768219,
+   "bg_mean_rgb": [
+    252.3000030517578,
+    252.60000610351562,
+    245.60000610351562
+   ],
+   "bg_unique_colours_20k": 14
+  },
+  {
+   "scene": 20,
+   "bg_highpass_std": 0.6377571821212769,
+   "blockiness_ratio": 3.378636121749878,
+   "bg_mean_rgb": [
+    253.3000030517578,
+    253.8000030517578,
+    249.8000030517578
+   ],
+   "bg_unique_colours_20k": 19
+  },
+  {
+   "scene": 40,
+   "bg_highpass_std": 2.4620094299316406,
+   "blockiness_ratio": 2.0900511741638184,
+   "bg_mean_rgb": [
+    251.60000610351562,
+    252.1999969482422,
+    248.10000610351562
+   ],
+   "bg_unique_colours_20k": 35
+  },
+  {
+   "scene": 60,
+   "bg_highpass_std": 0.677423357963562,
+   "blockiness_ratio": 3.243556022644043,
+   "bg_mean_rgb": [
+    251.10000610351562,
+    251.89999389648438,
+    247.8000030517578
+   ],
+   "bg_unique_colours_20k": 18
+  },
+  {
+   "scene": 80,
+   "bg_highpass_std": 2.2600953578948975,
+   "blockiness_ratio": 1.1206564903259277,
+   "bg_mean_rgb": [
+    252.3000030517578,
+    253.0,
+    248.5
+   ],
+   "bg_unique_colours_20k": 24
+  }
+ ]
+}

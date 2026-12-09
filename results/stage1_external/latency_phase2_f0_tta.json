@@ -1,0 +1,55 @@
+{
+ "ckpt": "runs/step3b/phase2_frozen/fold0/physics_origin_net.pt",
+ "image": "data/drive_raw/expanded_public_trial_10k_add_20261125-134441/scenes/scene_00031.png",
+ "K": 27,
+ "pred_hybrid": [
+  -74.09098815917969,
+  75.3856430053711,
+  263.8395080566406
+ ],
+ "pred_st": [
+  -72.75556945800781,
+  75.60615539550781,
+  263.8395080566406
+ ],
+ "scene_index": 30,
+ "gt": [
+  77.935892,
+  187.63291,
+  154.000275
+ ],
+ "E_3D_hybrid": 218.5778542239998,
+ "E_3D_st": 217.53750808087415,
+ "latency_ms": {
+  "mean": 235.46559012805423,
+  "median": 235.4589351452887,
+  "mean_synced": 236.82464432592192,
+  "stages": {
+   "detector": {
+    "mean": 7.3913598743577795,
+    "median": 7.38327344879508
+   },
+   "paper": {
+    "mean": 1.413177481542031,
+    "median": 1.41166802495718
+   },
+   "crops": {
+    "mean": 1.5081672618786495,
+    "median": 1.5063700266182423
+   },
+   "encoder": {
+    "mean": 221.44819488748908,
+    "median": 221.42344433814287
+   },
+   "irls_st": {
+    "mean": 4.655700704703729,
+    "median": 4.633152857422829
+   }
+  },
+  "runs": 30,
+  "warmup": 5,
+  "bf16": true,
+  "gpu": "NVIDIA GeForce RTX 4080 SUPER",
+  "peak_mem_gb": 1.5993351936340332
+ }
+}

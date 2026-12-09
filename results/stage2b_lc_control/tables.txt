@@ -1,0 +1,43 @@
+
+## Task B: Phase 2 learning curve with equalised optimizer steps (test-100, hybrid)
+| config | N | epochs | steps | TTA | |dZ| single / ens | E_3D single ± sd [CI] | E_3D ens [CI] |
+|---|---|---|---|---|---|---|---|
+| N77 2160ep | 77 | 2160 | 10800 | no | 4.70 / 3.69 | 5.65 ± 0.26 [4.93, 6.42] | 4.45 [3.69, 5.25] |
+| N150 1080ep | 150 | 1080 | 10800 | no | 4.51 / 3.51 | 5.45 ± 0.42 [4.78, 6.17] | 4.23 [3.53, 4.98] |
+| N243 675ep | 243 | 675 | 10800 | no | 4.21 / 3.37 | 5.19 ± 0.34 [4.54, 5.89] | 4.09 [3.42, 4.81] |
+| N286 600ep | 286 | 600 | 10800 | no | 4.08 / 3.09 | 5.04 ± 0.15 [4.44, 5.71] | 3.84 [3.20, 4.53] |
+| N77 600ep | 77 | 600 | 3000 | no | 4.82 / 3.75 | 5.74 ± 0.26 [5.00, 6.57] | 4.48 [3.69, 5.34] |
+| N150 600ep | 150 | 600 | 6000 | no | 4.49 / 3.51 | 5.47 ± 0.35 [4.78, 6.23] | 4.25 [3.54, 5.02] |
+| N243 600ep | 243 | 600 | 9600 | no | 4.30 / 3.38 | 5.25 ± 0.32 [4.55, 6.01] | 4.09 [3.37, 4.87] |
+| N286 167ep | 286 | 167 | 3006 | no | 4.02 / 3.17 | 5.03 ± 0.34 [4.38, 5.74] | 3.94 [3.29, 4.66] |
+| N77 2160ep | 77 | 2160 | 10800 | yes | 4.53 / 3.81 | 5.02 ± 0.30 [4.41, 5.68] | 4.22 [3.57, 4.92] |
+| N150 1080ep | 150 | 1080 | 10800 | yes | 4.35 / 3.59 | 4.83 ± 0.16 [4.27, 5.44] | 4.01 [3.41, 4.67] |
+| N243 675ep | 243 | 675 | 10800 | yes | 4.10 / 3.45 | 4.61 ± 0.49 [4.04, 5.24] | 3.87 [3.27, 4.53] |
+| N286 600ep | 286 | 600 | 10800 | yes | 3.75 / 3.06 | 4.27 ± 0.23 [3.73, 4.87] | 3.49 [2.91, 4.12] |
+| N77 600ep | 77 | 600 | 3000 | yes | 4.79 / 3.93 | 5.24 ± 0.20 [4.59, 5.95] | 4.35 [3.66, 5.11] |
+| N150 600ep | 150 | 600 | 6000 | yes | 4.39 / 3.69 | 4.89 ± 0.22 [4.27, 5.58] | 4.07 [3.41, 4.80] |
+| N243 600ep | 243 | 600 | 9600 | yes | 4.17 / 3.44 | 4.66 ± 0.52 [4.06, 5.33] | 3.82 [3.19, 4.53] |
+| N286 167ep | 286 | 167 | 3006 | yes | 3.79 / 3.22 | 4.34 ± 0.35 [3.80, 4.94] | 3.67 [3.11, 4.30] |
+
+Paired E_3D differences (A − B):
+| A − B | no-TTA single | no-TTA ens | TTA single | TTA ens |
+|---|---|---|---|---|
+| N286 600ep − N77 2160ep | -0.60 [-1.01, -0.21] p=0.0037 | -0.61 [-1.06, -0.17] p=0.007 | -0.75 [-1.18, -0.33] p=0.00016 | -0.73 [-1.24, -0.25] p=0.0052 |
+| N286 600ep − N150 1080ep | -0.40 [-0.66, -0.15] p=0.012 | -0.39 [-0.67, -0.11] p=0.036 | -0.56 [-0.83, -0.29] p=0.00014 | -0.52 [-0.88, -0.17] p=0.0095 |
+| N286 600ep − N243 675ep | -0.14 [-0.38, +0.07] p=0.43 | -0.25 [-0.49, -0.03] p=0.06 | -0.34 [-0.55, -0.14] p=0.00082 | -0.38 [-0.63, -0.13] p=0.0049 |
+| N77 2160ep − N77 600ep | -0.09 [-0.34, +0.16] p=0.5 | -0.03 [-0.29, +0.22] p=0.87 | -0.22 [-0.54, +0.07] p=0.15 | -0.13 [-0.48, +0.18] p=0.43 |
+| N150 1080ep − N150 600ep | -0.02 [-0.23, +0.19] p=0.92 | -0.02 [-0.23, +0.18] p=0.79 | -0.06 [-0.33, +0.17] p=0.61 | -0.06 [-0.34, +0.19] p=0.79 |
+| N243 675ep − N243 600ep | -0.06 [-0.25, +0.11] p=0.74 | +0.00 [-0.18, +0.16] p=0.22 | -0.05 [-0.20, +0.10] p=0.77 | +0.04 [-0.12, +0.19] p=0.49 |
+| N286 167ep − N77 600ep | -0.71 [-1.06, -0.37] p=3.5e-05 | -0.53 [-0.94, -0.14] p=0.038 | -0.91 [-1.31, -0.52] p=5.3e-06 | -0.68 [-1.16, -0.22] p=0.0096 |
+| N286 167ep − N286 600ep | -0.01 [-0.21, +0.19] p=0.37 | +0.11 [-0.07, +0.30] p=0.36 | +0.07 [-0.09, +0.22] p=0.35 | +0.18 [-0.00, +0.37] p=0.05 |
+
+Control-run curve verdicts:
+- N77_E2160: {"epochs": 2160, "train_final": 0.0068, "val_final": 0.2879, "gap_abs": 0.2811, "gap_ratio": 42.1819, "val_min": 0.2289, "val_min_epoch": 42, "val_final_minus_min": 0.059, "val_late_slope_per_epoch": 0.0, "per_run_final_minus_min_mean": 0.0782, "per_run_final_minus_min_max": 0.1378, "val_held_out": "True", "test_monitor_final": 0.3578, "test_monitor_min": 0.3075, "test_monitor_min_epoch": 35, "lr_final_over_base": 0.0}
+- N77_E2160_E3D: {"epochs": 2160, "train_final": 3.056, "val_final": 6.273, "gap_abs": 3.217, "gap_ratio": 2.0527, "val_min": 6.2076, "val_min_epoch": 1302, "val_final_minus_min": 0.0654, "val_late_slope_per_epoch": -0.0, "per_run_final_minus_min_mean": 0.8446, "per_run_final_minus_min_max": 1.8226, "val_held_out": "True", "test_monitor_final": 6.2049, "test_monitor_min": 6.1753, "test_monitor_min_epoch": 1792, "lr_final_over_base": 0.0}
+- N150_E1080: {"epochs": 1080, "train_final": 0.0273, "val_final": 0.2834, "gap_abs": 0.2561, "gap_ratio": 10.3896, "val_min": 0.2138, "val_min_epoch": 39, "val_final_minus_min": 0.0696, "val_late_slope_per_epoch": 0.0, "per_run_final_minus_min_mean": 0.0918, "per_run_final_minus_min_max": 0.1566, "val_held_out": "True", "test_monitor_final": 0.3273, "test_monitor_min": 0.2911, "test_monitor_min_epoch": 54, "lr_final_over_base": 0.0}
+- N150_E1080_E3D: {"epochs": 1080, "train_final": 3.8495, "val_final": 6.1132, "gap_abs": 2.2637, "gap_ratio": 1.588, "val_min": 6.0523, "val_min_epoch": 879, "val_final_minus_min": 0.0608, "val_late_slope_per_epoch": -0.0002, "per_run_final_minus_min_mean": 1.0332, "per_run_final_minus_min_max": 2.122, "val_held_out": "True", "test_monitor_final": 5.9349, "test_monitor_min": 5.9093, "test_monitor_min_epoch": 768, "lr_final_over_base": 0.0}
+- N243_E675: {"epochs": 675, "train_final": 0.0698, "val_final": 0.2317, "gap_abs": 0.1619, "gap_ratio": 3.3187, "val_min": 0.1968, "val_min_epoch": 32, "val_final_minus_min": 0.0349, "val_late_slope_per_epoch": -0.0, "per_run_final_minus_min_mean": 0.0533, "per_run_final_minus_min_max": 0.1044, "val_held_out": "True", "test_monitor_final": 0.2828, "test_monitor_min": 0.2713, "test_monitor_min_epoch": 28, "lr_final_over_base": 0.0}
+- N243_E675_E3D: {"epochs": 675, "train_final": 4.3691, "val_final": 5.704, "gap_abs": 1.335, "gap_ratio": 1.3055, "val_min": 5.6195, "val_min_epoch": 468, "val_final_minus_min": 0.0845, "val_late_slope_per_epoch": -0.0001, "per_run_final_minus_min_mean": 0.8119, "per_run_final_minus_min_max": 1.5807, "val_held_out": "True", "test_monitor_final": 5.5704, "test_monitor_min": 5.5438, "test_monitor_min_epoch": 468, "lr_final_over_base": 0.0}
+- N286_E167: {"epochs": 167, "train_final": 0.154, "val_final": 0.1483, "gap_abs": -0.0057, "gap_ratio": 0.9629, "val_min": 0.1483, "val_min_epoch": 167, "val_final_minus_min": 0.0, "val_late_slope_per_epoch": -0.0002, "per_run_final_minus_min_mean": 0.0026, "per_run_final_minus_min_max": 0.008, "val_held_out": "False", "test_monitor_final": 0.2774, "test_monitor_min": 0.2761, "test_monitor_min_epoch": 133, "lr_final_over_base": 0.0}
+- N286_E167_E3D: {"epochs": 167, "train_final": 4.545, "val_final": 4.3664, "gap_abs": -0.1786, "gap_ratio": 0.9607, "val_min": 4.3653, "val_min_epoch": 147, "val_final_minus_min": 0.0011, "val_late_slope_per_epoch": -0.0027, "per_run_final_minus_min_mean": 0.2117, "per_run_final_minus_min_max": 0.7666, "val_held_out": "False", "test_monitor_final": 5.2607, "test_monitor_min": 5.2597, "test_monitor_min_epoch": 152, "lr_final_over_base": 0.0}
+- runs meta: {'lr_last_step_max': 2.7306232275314807e-10, 'lr_after_final_max': 0.0, 'steps': [[77, 2160, 10800], [150, 1080, 10800], [243, 675, 10800], [286, 167, 3006]], 'n_runs': 60}

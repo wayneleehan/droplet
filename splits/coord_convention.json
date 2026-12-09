@@ -1,0 +1,257 @@
+{
+  "dataset": "data/drive_raw/expanded_public_trial_2500_20261111-105236",
+  "px_per_mm": 10.0,
+  "mm_per_px": 0.1,
+  "img_w": 2100,
+  "img_h": 2970,
+  "page_w_mm": 210.0,
+  "page_h_mm": 297.0,
+  "page": "A4 portrait",
+  "source": "image size verified from all PNGs; px_per_mm not stored in any label/meta/config key (inferred from page size and verified by bbox residuals)",
+  "x_px": "x_px = px_per_mm * x_mm",
+  "y_px": "y_px = img_h - px_per_mm * y_mm",
+  "x_mm_from_px": "x_mm = x_px / px_per_mm",
+  "y_mm_from_px": "y_mm = (img_h - y_px) / px_per_mm",
+  "y_flip": true,
+  "mm_frame": "origin at bottom-left page corner, x right, y up",
+  "bbox_px_order": "[x0, y0, x1, y1] pixel coords (y down), x1/y1 exclusive; = bbox of visible mask pixels of the instance (clipped by occlusion and page edge); [0,0,0,0] for fully hidden instances",
+  "source_mm": "[X0, Y0, Z0] mm; X0,Y0 in the page mm frame (may lie off-page), Z0 = height above paper",
+  "direction_deg": {
+    "semantics": "flight direction, pointing AWAY from the source",
+    "definition": "atan2(vy, vx) of impact velocity in the mm y-up frame, degrees, range (-180,180]",
+    "relation": "direction_deg == atan2(y_i - Y0, x_i - X0) (degrees, mm frame)",
+    "best_hypothesis": "away_yup"
+  },
+  "angle_discrepancy_deg": {
+    "away_yup": {
+      "all": {
+        "n": 3265,
+        "mean": 3.2261276841532337e-07,
+        "median": 2.7331270757713355e-07,
+        "p95": 7.299617834632949e-07,
+        "max": 7.0352581929000735e-06
+      },
+      "non_truncated": {
+        "n": 2624,
+        "mean": 3.273099410692529e-07,
+        "median": 2.7468469454561273e-07,
+        "p95": 7.35721226874375e-07,
+        "max": 7.0352581929000735e-06
+      }
+    },
+    "toward_yup": {
+      "all": {
+        "n": 3265,
+        "mean": 179.99999967738722,
+        "median": 179.99999972668724,
+        "p95": 179.99999997363494,
+        "max": 179.99999999995458
+      },
+      "non_truncated": {
+        "n": 2624,
+        "mean": 179.99999967269005,
+        "median": 179.99999972531526,
+        "p95": 179.9999999736404,
+        "max": 179.99999999995458
+      }
+    },
+    "away_ydown": {
+      "all": {
+        "n": 3265,
+        "mean": 88.23173565370604,
+        "median": 86.09193572082955,
+        "p95": 169.3555618827488,
+        "max": 179.9352183746825
+      },
+      "non_truncated": {
+        "n": 2624,
+        "mean": 87.50799446505572,
+        "median": 84.99771883499906,
+        "p95": 168.6663320060962,
+        "max": 179.9352183746825
+      }
+    },
+    "toward_ydown": {
+      "all": {
+        "n": 3265,
+        "mean": 91.76826434629395,
+        "median": 93.90806427917045,
+        "p95": 171.66753624875585,
+        "max": 179.98557556618402
+      },
+      "non_truncated": {
+        "n": 2624,
+        "mean": 92.49200553494428,
+        "median": 95.00228116500094,
+        "p95": 170.47342511307124,
+        "max": 179.98557556618402
+      }
+    }
+  },
+  "direction_vs_impact_velocity_deg": {
+    "n": 3265,
+    "mean": 1.3040982432204992e-05,
+    "median": 7.3974798624476534e-06,
+    "p95": 4.0849502602213715e-05,
+    "max": 0.0008447641851034859
+  },
+  "source_perp_distance_to_rays_mm": {
+    "n": 3265,
+    "mean": 8.130346838003862e-07,
+    "median": 6.444381064341087e-07,
+    "p95": 2.133868363785041e-06,
+    "max": 4.427192322964402e-06
+  },
+  "bbox_center_residual_px": {
+    "n_zero_bbox_excluded": 5,
+    "note": "bbox_px = bbox of visible mask pixels (occlusion/page clipped), x1/y1 exclusive",
+    "x_all": {
+      "n": 3260,
+      "mean": 7.410074039877303,
+      "median": 4.210744999999974,
+      "p95": 20.249176500000036,
+      "max": 73.13452000000007
+    },
+    "y_all": {
+      "n": 3260,
+      "mean": 6.162451220858896,
+      "median": 3.1759349999999813,
+      "p95": 18.139398000000202,
+      "max": 63.287680000000364
+    },
+    "x_non_truncated": {
+      "n": 2620,
+      "mean": 6.866168404580155,
+      "median": 4.0863299999999185,
+      "p95": 18.295696999999965,
+      "max": 67.60282000000007
+    },
+    "y_non_truncated": {
+      "n": 2620,
+      "mean": 5.8560689274809175,
+      "median": 3.1371449999999186,
+      "p95": 17.341703000000063,
+      "max": 59.87497999999982
+    },
+    "center_inside_bbox_frac": 0.9886503067484662,
+    "along_flight_median_px_non_truncated": 9.506310360462766
+  },
+  "augmentation_rules_mm_frame": {
+    "_note": "W=page_w_mm, H=page_h_mm of the ORIGINAL page. theta=direction_deg; apply the same point rule to drop centers and to source (X0,Y0); Z0 unchanged. Rotations by 90 deg swap the page to 2970x2100 px (W' = H = 297 mm, H' = W = 210 mm); only rot180, hflip, vflip keep the 2100x2970 size. Rules verified numerically on mask centroids.",
+    "identity": {
+      "x": "x",
+      "y": "y",
+      "theta": "theta",
+      "new_wh_mm": "(W, H)",
+      "numpy": "M"
+    },
+    "hflip": {
+      "x": "W - x",
+      "y": "y",
+      "theta": "180 - theta",
+      "new_wh_mm": "(W, H)",
+      "numpy": "np.fliplr(M)"
+    },
+    "vflip": {
+      "x": "x",
+      "y": "H - y",
+      "theta": "-theta",
+      "new_wh_mm": "(W, H)",
+      "numpy": "np.flipud(M)"
+    },
+    "rot180": {
+      "x": "W - x",
+      "y": "H - y",
+      "theta": "theta + 180",
+      "new_wh_mm": "(W, H)",
+      "numpy": "np.rot90(M, 2)"
+    },
+    "rot90_ccw": {
+      "x": "H - y",
+      "y": "x",
+      "theta": "theta + 90",
+      "new_wh_mm": "(H, W)",
+      "numpy": "np.rot90(M, 1)"
+    },
+    "rot90_cw": {
+      "x": "y",
+      "y": "W - x",
+      "theta": "theta - 90",
+      "new_wh_mm": "(H, W)",
+      "numpy": "np.rot90(M, -1)"
+    },
+    "transpose": {
+      "x": "H - y",
+      "y": "W - x",
+      "theta": "-90 - theta",
+      "new_wh_mm": "(H, W)",
+      "numpy": "M.T (pixel transpose; main-diagonal of the pixel grid = anti-diagonal in mm y-up)"
+    },
+    "anti_transpose": {
+      "x": "y",
+      "y": "x",
+      "theta": "90 - theta",
+      "new_wh_mm": "(H, W)",
+      "numpy": "np.rot90(M, 2).T"
+    },
+    "arbitrary_rotation_ccw_by_a_about_(cx,cy)": {
+      "x": "cx + (x-cx)cos a - (y-cy) sin a",
+      "y": "cy + (x-cx) sin a + (y-cy) cos a",
+      "theta": "theta + a",
+      "note": "a CCW in mm y-up frame == CCW as displayed"
+    },
+    "numeric_check": {
+      "hflip (np.fliplr)": {
+        "max_abs_err_mm": 2.842170943040401e-14,
+        "shape_HxW": [
+          2970,
+          2100
+        ]
+      },
+      "vflip (np.flipud)": {
+        "max_abs_err_mm": 5.684341886080802e-14,
+        "shape_HxW": [
+          2970,
+          2100
+        ]
+      },
+      "rot90_ccw (np.rot90 k=1)": {
+        "max_abs_err_mm": 2.842170943040401e-14,
+        "shape_HxW": [
+          2100,
+          2970
+        ]
+      },
+      "rot90_cw (np.rot90 k=-1)": {
+        "max_abs_err_mm": 2.842170943040401e-14,
+        "shape_HxW": [
+          2100,
+          2970
+        ]
+      },
+      "rot180 (np.rot90 k=2)": {
+        "max_abs_err_mm": 5.684341886080802e-14,
+        "shape_HxW": [
+          2970,
+          2100
+        ]
+      },
+      "transpose (M.T)": {
+        "max_abs_err_mm": 2.842170943040401e-14,
+        "shape_HxW": [
+          2100,
+          2970
+        ]
+      },
+      "anti_transpose (rot90(M,2).T)": {
+        "max_abs_err_mm": 2.842170943040401e-14,
+        "shape_HxW": [
+          2100,
+          2970
+        ]
+      }
+    }
+  },
+  "scene_index": "0-based in CSV/JSON; file scene_{scene_index+1:05d}.png",
+  "instance_id": "instance_id = drop_id + 1; mask value = instance_id; 0 = background"
+}

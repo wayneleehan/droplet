@@ -1,0 +1,400 @@
+{
+  "overall": {
+    "n_scenes": 96,
+    "n_gt": 2620,
+    "n_kept": 2551,
+    "at_4mm": {
+      "tp": 2545,
+      "fp": 6,
+      "fn": 75,
+      "precision": 0.9976479811838495,
+      "recall": 0.9713740458015268,
+      "f1": 0.9843357184297041,
+      "f05": 0.9922800998128509
+    },
+    "at_2mm": {
+      "tp": 2544,
+      "fp": 7,
+      "fn": 76,
+      "precision": 0.9972559780478244,
+      "recall": 0.9709923664122138,
+      "f1": 0.9839489460452523,
+      "f05": 0.9918902058640051
+    },
+    "centre_err_mm": {
+      "mean": 0.09745718573889012,
+      "median": 0.0765558222820053,
+      "p90": 0.1408315339634808
+    },
+    "fp_by_type": {
+      "satellite": 0,
+      "merged": 4,
+      "truncated": 2,
+      "other": 0
+    }
+  },
+  "per_fold": {
+    "0": {
+      "selection": {
+        "tau": 0.14,
+        "margin_px": 200.0,
+        "r_nms_mm": 3.0,
+        "train_f05": 0.993430220983476,
+        "train_prf": {
+          "tp": 1996,
+          "fp": 1,
+          "fn": 62,
+          "precision": 0.99949924887331,
+          "recall": 0.9698736637512148,
+          "f1": 0.9844636251541308,
+          "f05": 0.993430220983476
+        }
+      },
+      "n_scenes": 20,
+      "n_gt": 562,
+      "n_kept": 544,
+      "at_4mm": {
+        "tp": 544,
+        "fp": 0,
+        "fn": 18,
+        "precision": 1.0,
+        "recall": 0.9679715302491103,
+        "f1": 0.9837251356238698,
+        "f05": 0.9934258582907233
+      },
+      "at_2mm": {
+        "tp": 544,
+        "fp": 0,
+        "fn": 18,
+        "precision": 1.0,
+        "recall": 0.9679715302491103,
+        "f1": 0.9837251356238698,
+        "f05": 0.9934258582907233
+      },
+      "centre_err_mm": {
+        "mean": 0.09530575311085217,
+        "median": 0.07993083311422505,
+        "p90": 0.1451291342358546
+      },
+      "fp_by_type": {
+        "satellite": 0,
+        "merged": 0,
+        "truncated": 0,
+        "other": 0
+      }
+    },
+    "1": {
+      "selection": {
+        "tau": 0.05,
+        "margin_px": 200.0,
+        "r_nms_mm": 3.0,
+        "train_f05": 0.9936783879889373,
+        "train_prf": {
+          "tp": 2012,
+          "fp": 1,
+          "fn": 60,
+          "precision": 0.9995032290114257,
+          "recall": 0.971042471042471,
+          "f1": 0.9850673194614443,
+          "f05": 0.9936783879889373
+        }
+      },
+      "n_scenes": 19,
+      "n_gt": 548,
+      "n_kept": 530,
+      "at_4mm": {
+        "tp": 529,
+        "fp": 1,
+        "fn": 19,
+        "precision": 0.9981132075471698,
+        "recall": 0.9653284671532847,
+        "f1": 0.9814471243042672,
+        "f05": 0.9913793103448276
+      },
+      "at_2mm": {
+        "tp": 529,
+        "fp": 1,
+        "fn": 19,
+        "precision": 0.9981132075471698,
+        "recall": 0.9653284671532847,
+        "f1": 0.9814471243042672,
+        "f05": 0.9913793103448276
+      },
+      "centre_err_mm": {
+        "mean": 0.0984557032520524,
+        "median": 0.07641437715769585,
+        "p90": 0.15475741701678963
+      },
+      "fp_by_type": {
+        "satellite": 0,
+        "merged": 1,
+        "truncated": 0,
+        "other": 0
+      }
+    },
+    "2": {
+      "selection": {
+        "tau": 0.14,
+        "margin_px": 190.0,
+        "r_nms_mm": 2.0,
+        "train_f05": 0.9934024505183789,
+        "train_prf": {
+          "tp": 2108,
+          "fp": 9,
+          "fn": 34,
+          "precision": 0.9957487009919698,
+          "recall": 0.9841269841269841,
+          "f1": 0.9899037332707209,
+          "f05": 0.9934024505183789
+        }
+      },
+      "n_scenes": 19,
+      "n_gt": 478,
+      "n_kept": 476,
+      "at_4mm": {
+        "tp": 473,
+        "fp": 3,
+        "fn": 5,
+        "precision": 0.9936974789915967,
+        "recall": 0.9895397489539749,
+        "f1": 0.9916142557651991,
+        "f05": 0.992863140218304
+      },
+      "at_2mm": {
+        "tp": 473,
+        "fp": 3,
+        "fn": 5,
+        "precision": 0.9936974789915967,
+        "recall": 0.9895397489539749,
+        "f1": 0.9916142557651991,
+        "f05": 0.992863140218304
+      },
+      "centre_err_mm": {
+        "mean": 0.09220767586516283,
+        "median": 0.07616001432086872,
+        "p90": 0.1287800084230658
+      },
+      "fp_by_type": {
+        "satellite": 0,
+        "merged": 1,
+        "truncated": 2,
+        "other": 0
+      }
+    },
+    "3": {
+      "selection": {
+        "tau": 0.14,
+        "margin_px": 200.0,
+        "r_nms_mm": 2.0,
+        "train_f05": 0.9944931864849729,
+        "train_prf": {
+          "tp": 2131,
+          "fp": 1,
+          "fn": 55,
+          "precision": 0.9995309568480301,
+          "recall": 0.97483989021043,
+          "f1": 0.9870310328855951,
+          "f05": 0.9944931864849729
+        }
+      },
+      "n_scenes": 19,
+      "n_gt": 434,
+      "n_kept": 420,
+      "at_4mm": {
+        "tp": 418,
+        "fp": 2,
+        "fn": 16,
+        "precision": 0.9952380952380953,
+        "recall": 0.9631336405529954,
+        "f1": 0.9789227166276346,
+        "f05": 0.9886471144749289
+      },
+      "at_2mm": {
+        "tp": 417,
+        "fp": 3,
+        "fn": 17,
+        "precision": 0.9928571428571429,
+        "recall": 0.9608294930875576,
+        "f1": 0.9765807962529274,
+        "f05": 0.9862819299905392
+      },
+      "centre_err_mm": {
+        "mean": 0.10713938752771283,
+        "median": 0.07212171661398603,
+        "p90": 0.14842871264337046
+      },
+      "fp_by_type": {
+        "satellite": 0,
+        "merged": 2,
+        "truncated": 0,
+        "other": 0
+      }
+    },
+    "4": {
+      "selection": {
+        "tau": 0.14,
+        "margin_px": 200.0,
+        "r_nms_mm": 2.0,
+        "train_f05": 0.993337371290127,
+        "train_prf": {
+          "tp": 1968,
+          "fp": 3,
+          "fn": 54,
+          "precision": 0.9984779299847792,
+          "recall": 0.973293768545994,
+          "f1": 0.98572501878287,
+          "f05": 0.993337371290127
+        }
+      },
+      "n_scenes": 19,
+      "n_gt": 598,
+      "n_kept": 581,
+      "at_4mm": {
+        "tp": 581,
+        "fp": 0,
+        "fn": 17,
+        "precision": 1.0,
+        "recall": 0.9715719063545151,
+        "f1": 0.9855810008481765,
+        "f05": 0.9941820670773445
+      },
+      "at_2mm": {
+        "tp": 581,
+        "fp": 0,
+        "fn": 17,
+        "precision": 1.0,
+        "recall": 0.9715719063545151,
+        "f1": 0.9855810008481765,
+        "f05": 0.9941820670773445
+      },
+      "centre_err_mm": {
+        "mean": 0.09587030348025831,
+        "median": 0.07712219605113849,
+        "p90": 0.13335014467010062
+      },
+      "fp_by_type": {
+        "satellite": 0,
+        "merged": 0,
+        "truncated": 0,
+        "other": 0
+      }
+    }
+  },
+  "missed_by_overlap": {
+    "isolated": {
+      "n": 1114,
+      "missed": 9,
+      "miss_rate": 0.00807899461400359
+    },
+    "overlapping": {
+      "n": 1506,
+      "missed": 66,
+      "miss_rate": 0.043824701195219126
+    }
+  },
+  "missed_by_overlap_recomputed": {
+    "isolated": {
+      "n": 1118,
+      "missed": 8,
+      "miss_rate": 0.007155635062611807
+    },
+    "overlapping": {
+      "n": 1502,
+      "missed": 67,
+      "miss_rate": 0.04460719041278296
+    }
+  },
+  "overlap_flag_agreement": 0.9916030534351145,
+  "centre_err_px": {
+    "n": 2545,
+    "mean_dx": 0.4505256041583528,
+    "mean_dy": 0.49633652366389536,
+    "sigma_dx": 1.164848068014989,
+    "sigma_dy": 0.8252209646946879,
+    "robust_sigma_dx": 0.29654875433209915,
+    "robust_sigma_dy": 0.28529833959337436,
+    "radial_p50": 0.7655582228200529,
+    "radial_p90": 1.408315339634808,
+    "radial_p99": 5.582115503670621,
+    "radial_max": 39.0074723884017,
+    "frac_le_8px": 0.9960707269155207,
+    "frac_le_16px": 0.999607072691552,
+    "note": "native px (0.1 mm); detection - GT, matched at 4 mm (40 px)"
+  },
+  "latency_ms": {
+    "gpu_resident_uint8": {
+      "mean_ms": 125.43927482329309,
+      "median_ms": 141.3658089004457,
+      "p90_ms": 167.16183191165328
+    },
+    "incl_h2d_pinned_uint8": {
+      "mean_ms": 113.85121215134859,
+      "median_ms": 141.0992667078972,
+      "p90_ms": 167.1253521926701
+    },
+    "note": "batch 1, RTX 4080 SUPER (shared with another training job), bf16 autocast, full-res 2970x2100 uint8 input incl. internal letterbox resize + decode",
+    "contention_note": "Measured while the other agent's ConvNeXt-S job held the GPU at 100% util -> median ~141 ms. An identical-architecture measurement earlier (GPU shared only with this detector's own training) gave median 22.3 ms (GPU-resident) / 22.6 ms (incl. pinned H2D); ~22 ms is the representative figure."
+  },
+  "config": {
+    "raw_tau": 0.05,
+    "match_radius_mm": [
+      4.0,
+      2.0
+    ],
+    "selection": "F0.5 on OOF dets of each fold's TRAINING scenes",
+    "tau_grid": [
+      0.05,
+      0.95,
+      0.01
+    ],
+    "margin_grid_px": [
+      0,
+      25,
+      50,
+      75,
+      100,
+      125,
+      150,
+      160,
+      170,
+      180,
+      190,
+      200,
+      225,
+      250
+    ],
+    "r_nms_grid_mm": [
+      0.0,
+      2.0,
+      3.0,
+      4.0
+    ],
+    "model": {
+      "backbone": "convnext_tiny",
+      "long_edge": 1024,
+      "pad_multiple": 32,
+      "fpn_ch": 128,
+      "head_ch": 64,
+      "tau": 0.14,
+      "margin_px": 200.0,
+      "r_nms_mm": 3.0,
+      "k_max": 150,
+      "px_per_mm": 10.0,
+      "native_hw": [
+        2970,
+        2100
+      ],
+      "sigma_scale": 0.2,
+      "sigma_clamp": [
+        1.5,
+        3.0
+      ]
+    }
+  },
+  "notes": {
+    "misses_breakdown": "75 misses = 28 candidates whose centre lies inside the tuned edge margin (150-200 px from the page edge; no candidate is <150 px from an edge in this dataset, truncated drops are) + 45 drops whose centre is <4 mm (median ~2 mm) from another candidate centre (one peak for two co-located centres at stride 4 = 1.16 mm/cell + NMS) + 2 others.",
+    "centre_bias": "Detections are biased by about +0.5 px in both x and y (det - GT) even though training used all 8 D4 elements. That pattern fits GT centres being in pixel-centre convention (visual = 10*x_mm + 0.5, 2970 - 10*y_mm + 0.5) rather than the pixel-edge convention in coord_convention.json; under that hypothesis the D4 flips in scene_augment introduce +-0.5 px (0.05 mm) label inconsistencies. Negligible for matching and for the 8 px jitter.",
+    "margin_policy": "The F0.5 selection picks margin 190-200 px. This is an interior optimum of the grid 0..250, chosen on train-fold OOF only. It removes the edge FPs on truncated drops.",
+    "tau_floor": "For fold 1, tau=0.05 equals the raw-detection floor, so its optimum may be lower than 0.05."
+  }
+}
