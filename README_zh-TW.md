@@ -1,6 +1,6 @@
 # Droplet3D：由單張俯視影像估計噴濺液滴的三維源點（中文摘要）
 
-[English README](README.md) · 作者：`<AUTHOR>` · 授權：TBD
+[English README](README.md) · 作者：`Wei Han Lee` · 授權：TBD
 
 <p align="center"><img src="assets/teaser.jpg" width="80%" alt="teaser"/></p>
 

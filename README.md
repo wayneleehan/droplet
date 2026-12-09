@@ -2,7 +2,7 @@
 
 # Droplet3D: Physics-Structured 3D Source Estimation of Spray Droplets from a Single Top-Down Image
 
-**`<AUTHOR>`**
+**`Wei Han Lee`**
 
 [[Code](https://github.com/wayneleehan/droplet)] · [Paper (coming soon)] · [[BibTeX](#citation)] · [[中文摘要](README_zh-TW.md)]
 
@@ -312,7 +312,7 @@ These are not tracked in git: `data/` (datasets), `runs/` (checkpoints), `cache/
 ```bibtex
 @misc{droplet3d,
   title        = {Droplet3D: Physics-Structured 3D Source Estimation of Spray Droplets from a Single Top-Down Image},
-  author       = {<AUTHOR>},
+  author       = {Wei Han Lee},
   year         = {2026},
   howpublished = {\url{https://github.com/wayneleehan/droplet}},
   note         = {Code and benchmark reports}
