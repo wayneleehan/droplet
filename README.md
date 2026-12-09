@@ -4,7 +4,7 @@
 
 **`<AUTHOR>`**
 
-[[Code](https://github.com/<GITHUB_USER>/droplet)] · [Paper (coming soon)] · [[BibTeX](#citation)] · [[中文摘要](README_zh-TW.md)]
+[[Code](https://github.com/wayneleehan/droplet)] · [Paper (coming soon)] · [[BibTeX](#citation)] · [[中文摘要](README_zh-TW.md)]
 
 <img src="assets/teaser.jpg" width="85%" alt="teaser"/>
 
@@ -143,7 +143,7 @@ Rectification succeeded on 100/100 upright photos, with mean corner error 0.032 
 ## Installation
 
 ```bash
-git clone https://github.com/<GITHUB_USER>/droplet.git
+git clone https://github.com/wayneleehan/droplet.git
 cd droplet
 python3.10 -m venv .venv && source .venv/bin/activate
 # PyTorch matching your CUDA (developed with torch 2.11.0 + CUDA 12.8)
@@ -314,7 +314,7 @@ These are not tracked in git: `data/` (datasets), `runs/` (checkpoints), `cache/
   title        = {Droplet3D: Physics-Structured 3D Source Estimation of Spray Droplets from a Single Top-Down Image},
   author       = {<AUTHOR>},
   year         = {2026},
-  howpublished = {\url{https://github.com/<GITHUB_USER>/droplet}},
+  howpublished = {\url{https://github.com/wayneleehan/droplet}},
   note         = {Code and benchmark reports}
 }
 ```
