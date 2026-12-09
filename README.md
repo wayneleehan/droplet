@@ -4,7 +4,7 @@
 
 **`Wayne Lee`**
 
-[[Code](https://github.com/wayneleehan/droplet)] · [Paper (coming soon)] · [[BibTeX](#citation)] · [[中文摘要](README_zh-TW.md)]
+[[Code](https://github.com/wayneleehan/droplet)] · [[BibTeX](#citation)] · [[中文摘要](README_zh-TW.md)]
 
 <img src="assets/teaser.jpg" width="85%" alt="teaser"/>
 
