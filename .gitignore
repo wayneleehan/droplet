@@ -1,0 +1,86 @@
+# Whitelist .gitignore: ignore everything, then un-ignore what belongs in the repo.
+*
+!*/
+
+# never traverse / commit these (data, checkpoints, caches, logs, environments, raw QC dumps)
+/data/
+/runs/
+/cache/
+/logs/
+/.venv/
+/qc/
+/real_photos/
+__pycache__/
+*.pt
+*.pth
+*.pkl
+*.npy
+*.ckpt
+*.safetensors
+config/*.env
+!config/*.example.env
+
+# top-level files
+!/.gitignore
+!/README.md
+!/README_zh-TW.md
+!/requirements.txt
+
+# code
+!/scripts/**/*.py
+!/scripts/**/*.sh
+
+# docs, figures, configs, splits
+!/docs/**
+!/assets/**
+!/config/*.example.env
+!/splits/*.json
+
+# result reports and small tables (files > 1 MB are re-ignored below)
+!/results/**/*.md
+!/results/**/*.json
+!/results/**/*.csv
+!/results/**/*.csv.gz
+!/results/**/*.txt
+
+# re-ignore after the whitelist
+__pycache__/
+*.pt
+*.pth
+*.pkl
+
+# result files larger than 1 MB (kept locally, not committed)
+/results/stage1_external/oracle_preds.csv
+/results/stage1_external/per_drop_detected.csv.gz
+/results/stage1_external/per_drop_gt_centres.csv.gz
+/results/stage1_external/per_scene_ensemble.csv
+/results/stage1_external/per_scene_single.csv
+/results/stage2b_lc_control/train_log.csv.gz
+/results/stage2c_encoder/encoder_perdrop_gt_all.csv.gz
+/results/stage2c_encoder/perdrop_det_heldout.csv.gz
+/results/stage2c_encoder/perdrop_det_test.csv.gz
+/results/stage2c_encoder/perdrop_gt_heldout.csv.gz
+/results/stage2c_encoder/perdrop_gt_test.csv.gz
+/results/stage2c_encoder/phase2_train_log.csv
+/results/stage2d/perdrop_det_insample.csv.gz
+/results/stage2d/phase2_per_scene_single.csv
+/results/stage2d/phase2_train_log.csv
+/results/stage2_retrain/phase2_lr_steps.csv
+/results/stage2_retrain/phase2_per_scene_seed.csv.gz
+/results/stage2_retrain/phase2_per_scene_single.csv
+/results/stage2_retrain/phase2_train_log.csv
+/results/stage3/features_N424/perdrop_det_heldout.csv.gz
+/results/stage3/features_N424/perdrop_det_test.csv.gz
+/results/stage3/features_N424/perdrop_gt_heldout.csv.gz
+/results/stage3/features_N424/perdrop_gt_test.csv.gz
+/results/stage3/features_N561/perdrop_det_heldout.csv.gz
+/results/stage3/features_N561/perdrop_det_test.csv.gz
+/results/stage3/features_N561/perdrop_gt_heldout.csv.gz
+/results/stage3/features_N561/perdrop_gt_test.csv.gz
+/results/stage3/phase2_E424/phase2_train_log.csv
+/results/stage3/phase2_E561/phase2_per_scene_seed.csv.gz
+/results/stage3/phase2_E561/phase2_per_scene_single.csv
+/results/stage3/phase2_E561/phase2_train_log.csv
+/results/stage3/phase3_per_scene_single.csv.gz
+/results/stage3/stepA/per_scene_single.csv
+/results/step3b/phase2_frozen/oof_det_drop_preds.csv

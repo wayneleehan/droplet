@@ -1,0 +1,26 @@
+# Python 3.10. Versions pinned from the development environment (.venv, CUDA 12.8 wheels).
+# Install PyTorch matching your CUDA first, e.g.
+#   pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128
+torch==2.11.0
+torchvision==0.26.0
+timm==1.0.31
+numpy==2.2.6
+scipy==1.15.3
+pandas==2.3.3
+scikit-learn==1.7.2
+opencv-python-headless==5.0.0.93
+pillow==12.3.0
+matplotlib==3.10.9
+pyyaml==6.0.3
+
+# DINOv3 / LoRA ablations (Step 2 naive E2E, Step 3A dinov3_s_lora, PCA check)
+transformers==5.20.2
+peft==0.21.2
+safetensors==0.8.0
+
+# optional: Gradio web front-end (scripts/webapp.py)
+gradio==6.33.0
+
+# optional: data-download helpers (scripts/dl_10k_curl.sh, scripts/kaggle_url.py)
+gdown==6.5.1
+kaggle==1.7.4.5
