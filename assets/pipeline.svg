@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+    <style>
+      .box{fill:#ffffff;stroke:#444;stroke-width:1.6;rx:10}
+      .det{fill:#e8f1fb}.enc{fill:#eaf6ee}.geo{fill:#fdf1e4}.st{fill:#f3ecfa}.out{fill:#fff7d6}
+      .t{font-size:16px;font-weight:bold;fill:#222}
+      .s{font-size:12.5px;fill:#333}
+      .c{font-size:12px;fill:#666;font-style:italic}
+      .ln{stroke:#444;stroke-width:1.8;fill:none;marker-end:url(#ar)}
+      .dash{stroke:#9a6fc7;stroke-width:1.6;fill:none;stroke-dasharray:6 4}
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1200" height="420" fill="#ffffff"/>
+
+  <!-- input -->
+  <rect x="20" y="120" width="120" height="170" class="box" fill="#fafafa"/>
+  <rect x="45" y="140" width="70" height="99" fill="#f5f5f0" stroke="#888"/>
+  <ellipse cx="65" cy="170" rx="5" ry="8" fill="#b8263a" transform="rotate(20 65 170)"/>
+  <ellipse cx="90" cy="195" rx="4" ry="7" fill="#b8263a" transform="rotate(35 90 195)"/>
+  <ellipse cx="70" cy="215" rx="5" ry="6" fill="#b8263a" transform="rotate(50 70 215)"/>
+  <ellipse cx="100" cy="160" rx="3" ry="6" fill="#b8263a" transform="rotate(10 100 160)"/>
+  <text x="80" y="262" text-anchor="middle" class="t">A4 page</text>
+  <text x="80" y="279" text-anchor="middle" class="s">2970×2100 px, 10 px/mm</text>
+
+  <!-- detector -->
+  <rect x="175" y="120" width="190" height="170" class="box det"/>
+  <text x="270" y="150" text-anchor="middle" class="t">Drop detector</text>
+  <text x="270" y="175" text-anchor="middle" class="s">ConvNeXt-T + FPN</text>
+  <text x="270" y="193" text-anchor="middle" class="s">CenterNet heatmap, stride 4</text>
+  <text x="270" y="211" text-anchor="middle" class="s">centre + sub-cell offset</text>
+  <text x="270" y="240" text-anchor="middle" class="c">P 0.998 / R 0.973</text>
+  <text x="270" y="257" text-anchor="middle" class="c">centre err ≈ 0.1 mm</text>
+
+  <!-- encoder -->
+  <rect x="400" y="120" width="220" height="170" class="box enc"/>
+  <text x="510" y="150" text-anchor="middle" class="t">Micro-physics encoder</text>
+  <text x="510" y="175" text-anchor="middle" class="s">ConvNeXt-S on 448 px crops / drop</text>
+  <text x="510" y="193" text-anchor="middle" class="s">direction u, log-var, impact angle α</text>
+  <text x="510" y="211" text-anchor="middle" class="s">width W, length L, tail, counts</text>
+  <text x="510" y="229" text-anchor="middle" class="s">centre refinement, validity</text>
+  <text x="510" y="257" text-anchor="middle" class="c">shared over K drops (set)</text>
+
+  <!-- IRLS -->
+  <rect x="665" y="40" width="250" height="140" class="box geo"/>
+  <text x="790" y="70" text-anchor="middle" class="t">Differentiable Cauchy-IRLS</text>
+  <text x="790" y="95" text-anchor="middle" class="s">back-projected rays (p_k, u_k)</text>
+  <text x="790" y="113" text-anchor="middle" class="s">weights w0 ∝ p_det^γ · valid^η · e^(−s) cos α</text>
+  <text x="790" y="131" text-anchor="middle" class="s">T = 3 unrolled reweights</text>
+  <text x="790" y="160" text-anchor="middle" class="c">→ (X_irls, Y_irls)</text>
+
+  <!-- ST -->
+  <rect x="665" y="230" width="250" height="150" class="box st"/>
+  <text x="790" y="260" text-anchor="middle" class="t">Set Transformer</text>
+  <text x="790" y="285" text-anchor="middle" class="s">SAB × 2 + PMA over per-drop features</text>
+  <text x="790" y="303" text-anchor="middle" class="s">Z_med = median_k r_k tan α_k (prior)</text>
+  <text x="790" y="321" text-anchor="middle" class="s">predicts residual Z0 − Z_med</text>
+  <text x="790" y="350" text-anchor="middle" class="c">→ Ẑ</text>
+
+  <!-- output -->
+  <rect x="960" y="140" width="220" height="130" class="box out"/>
+  <text x="1070" y="170" text-anchor="middle" class="t">Hybrid output</text>
+  <text x="1070" y="195" text-anchor="middle" class="s">(X0, Y0) = IRLS,  Z0 = ST</text>
+  <text x="1070" y="213" text-anchor="middle" class="s">ensemble of 15 models</text>
+  <text x="1070" y="231" text-anchor="middle" class="s">(+ optional 4-rot TTA)</text>
+  <text x="1070" y="255" text-anchor="middle" class="c">E_3D 2.62 mm (test-100)</text>
+
+  <!-- arrows -->
+  <path d="M140,205 L173,205" class="ln"/>
+  <path d="M365,205 L398,205" class="ln"/>
+  <path d="M620,185 C640,185 640,110 663,110" class="ln"/>
+  <path d="M620,225 C640,225 640,305 663,305" class="ln"/>
+  <path d="M915,110 C940,110 935,190 958,190" class="ln"/>
+  <path d="M915,305 C940,305 935,225 958,225" class="ln"/>
+  <path d="M790,180 L790,228" class="ln"/>
+  <text x="798" y="210" class="c">r_k = |p_k − X_irls|</text>
+
+  <!-- training phases -->
+  <text x="20" y="335" class="t" font-size="14">Training</text>
+  <text x="20" y="356" class="s">Phase 2: detector + encoder frozen; Set Transformers (3 seeds) trained on out-of-fold drop features.</text>
+  <text x="20" y="374" class="s">Phase 3: end-to-end fine-tune of encoder + IRLS + ST (detector frozen).</text>
+  <text x="20" y="392" class="s">Supervision: scene-level source (X0, Y0, Z0) + per-drop physics labels from the generator.</text>
+  <path d="M175,300 L620,300" class="dash"/>
+  <text x="400" y="316" text-anchor="middle" class="c" fill="#9a6fc7">gradient path in Phase 3 (encoder ← IRLS / ST)</text>
+</svg>
